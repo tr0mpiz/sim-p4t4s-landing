@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>SIM P4t4s | Pedí tu chapita sin cargo</title>
+
+  <meta name="description" content="SIM P4t4s es una campaña pensada por vecinos para que cada mascota tenga una forma simple de volver a casa si se pierde. Pedí tu chapita sin cargo." />
+
+  <meta property="og:title" content="Ellos no saben volver solos. Vos podés ayudarlos a volver." />
+  <meta property="og:description" content="Pedí tu chapita sin cargo y ayudá a que más mascotas puedan volver a casa." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root {
+      --primary: #00a8a8;
+      --primary-dark: #006f73;
+      --secondary: #dff8f5;
+      --dark: #07343a;
+      --text: #17383d;
+      --muted: #5d7578;
+      --white: #ffffff;
+      --soft: #f5fffd;
+      --accent: #ffcf5c;
+      --radius: 24px;
+      --shadow: 0 18px 45px rgba(0, 84, 88, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(0, 168, 168, 0.22), transparent 32%),
+        linear-gradient(180deg, #f2fffd 0%, #ffffff 48%, #e9fbf8 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 24px 0;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.4rem;
+      color: var(--primary-dark);
+      letter-spacing: -0.03em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--primary);
+      color: white;
+      font-size: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-link {
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(0, 168, 168, 0.18);
+      padding: 10px 16px;
+      border-radius: 999px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      padding: 42px 0 28px;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.78);
+      border: 1px solid rgba(0, 168, 168, 0.16);
+      border-radius: 36px;
+      padding: clamp(28px, 5vw, 56px);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--secondary);
+      color: var(--primary-dark);
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 9px 14px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--dark);
+      font-size: clamp(2.45rem, 7vw, 5.7rem);
+      line-height: 0.94;
+      letter-spacing: -0.075em;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+      display: block;
+    }
+
+    .lead {
+      margin: 22px 0 0;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      line-height: 1.55;
+      color: var(--text);
+      max-width: 700px;
+    }
+
+    .lead strong {
+      color: var(--primary-dark);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 15px 22px;
+      font-size: 1rem;
+      font-weight: 900;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 14px 30px rgba(0, 168, 168, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--primary-dark);
+      border: 1px solid rgba(0, 168, 168, 0.22);
+    }
+
+    .pet-card {
+      position: relative;
+      min-height: 480px;
+      background:
+        linear-gradient(160deg, rgba(0,168,168,0.92), rgba(0,111,115,0.95)),
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), transparent 35%);
+      border-radius: 36px;
+      padding: 28px;
+      color: white;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .pet-card::before {
+      content: "🐶";
+      position: absolute;
+      right: 28px;
+      top: 26px;
+      font-size: 6.2rem;
+      filter: drop-shadow(0 12px 16px rgba(0,0,0,0.14));
+    }
+
+    .pet-card::after {
+      content: "🐱";
+      position: absolute;
+      right: 112px;
+      bottom: 40px;
+      font-size: 5.4rem;
+      filter: drop-shadow(0 12px 16px rgba(0,0,0,0.14));
+    }
+
+    .tag-preview {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: rgba(255,255,255,0.94);
+      color: var(--primary-dark);
+      border: 8px solid rgba(255,255,255,0.35);
+      box-shadow: 0 20px 42px rgba(0,0,0,0.22);
+      transform: rotate(-4deg);
+      margin-top: 18px;
+    }
+
+    .tag-preview strong {
+      display: block;
+      font-size: 1.8rem;
+      line-height: 0.95;
+    }
+
+    .tag-preview small {
+      display: block;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+
+    .pet-card h2 {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      font-size: 2rem;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      max-width: 280px;
+    }
+
+    .pet-card p {
+      position: relative;
+      z-index: 2;
+      max-width: 270px;
+      line-height: 1.5;
+      font-weight: 650;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .section {
+      padding: 34px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+      color: var(--dark);
+    }
+
+    .section-title p {
+      margin: 12px auto 0;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.55;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step, .benefit, .qr-box, .share-box {
+      background: rgba(255,255,255,0.86);
+      border: 1px solid rgba(0, 168, 168, 0.14);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0, 84, 88, 0.08);
+    }
+
+    .number {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      font-weight: 950;
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    .step h3, .benefit h3 {
+      margin: 0 0 8px;
+      color: var(--dark);
+      font-size: 1.28rem;
+    }
+
+    .step p, .benefit p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .benefit .icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .qr-section {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .qr-box {
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.95), rgba(223,248,245,0.82));
+    }
+
+    .qr-placeholder {
+      width: min(270px, 78vw);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      border-radius: 28px;
+      background:
+        linear-gradient(90deg, #111 8px, transparent 8px) 0 0 / 30px 30px,
+        linear-gradient(#111 8px, transparent 8px) 0 0 / 30px 30px,
+        white;
+      border: 12px solid white;
+      outline: 6px solid var(--primary);
+      box-shadow: 0 20px 40px rgba(0, 84, 88, 0.18);
+      color: var(--primary);
+      font-size: 3rem;
+      margin-bottom: 24px;
+    }
+
+    .qr-box h2 {
+      margin: 0;
+      color: var(--dark);
+      font-size: 2rem;
+      letter-spacing: -0.04em;
+    }
+
+    .qr-box p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .share-box {
+      background: var(--dark);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .share-box h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .share-box p {
+      color: rgba(255,255,255,0.82);
+      line-height: 1.6;
+      font-size: 1.08rem;
+      margin: 16px 0 24px;
+    }
+
+    .share-box .btn {
+      width: fit-content;
+      background: var(--accent);
+      color: var(--dark);
+    }
+
+    .mini-note {
+      margin-top: 14px;
+      font-size: .94rem;
+      color: rgba(255,255,255,0.66);
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 0 44px;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .sticky-mobile {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      background: var(--primary);
+      color: white;
+      border-radius: 999px;
+      padding: 15px 18px;
+      text-align: center;
+      font-weight: 950;
+      box-shadow: 0 16px 34px rgba(0, 84, 88, 0.32);
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .qr-section {
+        grid-template-columns: 1fr;
+      }
+
+      .pet-card {
+        min-height: 360px;
+      }
+
+      .steps,
+      .benefits {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .page {
+        width: min(100% - 28px, 1120px);
+      }
+
+      header {
+        padding: 18px 0;
+      }
+
+      .nav-link {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 18px;
+      }
+
+      .hero-card {
+        border-radius: 28px;
+        padding: 26px;
+      }
+
+      .cta-row .btn {
+        width: 100%;
+      }
+
+      .steps,
+      .benefits {
+        grid-template-columns: 1fr;
+      }
+
+      .pet-card {
+        min-height: 320px;
+      }
+
+      .pet-card::before {
+        font-size: 4.8rem;
+      }
+
+      .pet-card::after {
+        font-size: 4.2rem;
+        right: 90px;
+      }
+
+      .tag-preview {
+        width: 140px;
+        height: 140px;
+      }
+
+      .sticky-mobile {
+        display: block;
+      }
+
+      footer {
+        padding-bottom: 86px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="page nav">
+      <a class="brand" href="#top" aria-label="SIM P4t4s">
+        <span class="brand-mark">🐾</span>
+        <span>SIM P4t4s</span>
+      </a>
+
+      <a class="nav-link" href="#registro">Pedir chapita</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="page hero">
+      <div class="hero-card">
+        <div class="eyebrow">🐾 Campaña comunitaria</div>
+
+        <h1>
+          Ellos no saben volver solos.
+          <span>Vos podés ayudarlos a volver.</span>
+        </h1>
+
+        <p class="lead">
+          <strong>SIM P4t4s</strong> es una campaña pensada por vecinos para que cada mascota tenga una forma simple de volver a casa si se pierde.
+          Porque una chapita no es solo un accesorio: es una oportunidad de reencuentro.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" id="mainCta" href="#registro">
+            Pedir mi chapita sin cargo
+          </a>
+
+          <button class="btn btn-secondary" id="shareBtn" type="button">
+            Compartir campaña
+          </button>
+        </div>
+      </div>
+
+      <aside class="pet-card" aria-label="Chapita SIM P4t4s">
+        <h2>Una chapita puede cambiar todo.</h2>
+        <p>
+          Si alguien encuentra a tu mascota, la identificación puede ayudar a contactarte más rápido.
+        </p>
+
+        <div class="tag-preview">
+          <div>
+            <strong>SIM<br>P4t4s</strong>
+            <small>Identidad para volver</small>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="page section">
+      <div class="section-title">
+        <h2>¿Cómo funciona?</h2>
+        <p>Simple, rápido y pensado para que cualquier vecino pueda sumarse.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <div class="number">1</div>
+          <h3>Registrás a tu mascota</h3>
+          <p>Completás un formulario con los datos necesarios para poder identificarla.</p>
+        </article>
+
+        <article class="step">
+          <div class="number">2</div>
+          <h3>Pedís tu chapita</h3>
+          <p>La campaña busca facilitar una chapita de identificación sin cargo.</p>
+        </article>
+
+        <article class="step">
+          <div class="number">3</div>
+          <h3>Más chances de volver</h3>
+          <p>Si se pierde, quien la encuentre puede ayudarte a que vuelva a casa.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page section">
+      <div class="section-title">
+        <h2>¿Por qué es importante?</h2>
+        <p>Una acción simple puede evitar horas de angustia y ayudar a reunir familias.</p>
+      </div>
+
+      <div class="benefits">
+        <article class="benefit">
+          <div class="icon">🏷️</div>
+          <h3>Identificación rápida</h3>
+          <p>Permite que quien encuentre a tu mascota pueda contactarte más fácil.</p>
+        </article>
+
+        <article class="benefit">
+          <div class="icon">❤️</div>
+          <h3>Más reencuentros</h3>
+          <p>Una mascota identificada tiene más posibilidades de regresar a casa.</p>
+        </article>
+
+        <article class="benefit">
+          <div class="icon">🎁</div>
+          <h3>Sin cargo</h3>
+          <p>La idea es que más vecinos puedan acceder a una chapita.</p>
+        </article>
+
+        <article class="benefit">
+          <div class="icon">🏘️</div>
+          <h3>Comunidad</h3>
+          <p>Cuantos más vecinos participen, más mascotas protegidas vamos a tener.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page section qr-section" id="registro">
+      <div class="qr-box">
+        <div class="qr-placeholder" aria-label="QR de registro">🐾</div>
+
+        <h2>Escaneá el QR</h2>
+        <p>
+          Completá el registro y pedí tu chapita sin cargo.
+          También podés tocar el botón si estás desde el celular.
+        </p>
+
+        <div class="cta-row" style="justify-content:center;">
+          <a class="btn btn-primary" id="formBtn" href="#" target="_blank" rel="noopener">
+            Abrir formulario
+          </a>
+        </div>
+      </div>
+
+      <div class="share-box">
+        <h2>Cuanto más se comparte, más mascotas pueden volver.</h2>
+        <p>
+          Compartilo con vecinos, grupos de WhatsApp, veterinarias, pet shops, paseadores y refugios.
+          Capaz hoy no lo necesitás, pero mañana puede ayudar a que una mascota vuelva a casa.
+        </p>
+
+        <button class="btn" id="whatsappBtn" type="button">
+          Compartir por WhatsApp
+        </button>
+
+        <div class="mini-note">
+          Tip: también podés imprimir este QR y dejarlo en comercios amigos del barrio.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page">
+    SIM P4t4s · Una pequeña acción puede ser el reencuentro de mañana. 🐾
+  </footer>
+
+  <a class="sticky-mobile" id="mobileSticky" href="#registro">
+    Pedir mi chapita sin cargo
+  </a>
+
+  <script>
+    /*
+      EDITAR ESTAS VARIABLES
+      1) FORM_URL: pegá acá el link del formulario real.
+      2) INSTAGRAM_URL: pegá acá el Instagram de la campaña.
+    */
+
+    const FORM_URL = "https://TU-LINK-DE-FORMULARIO.com";
+    const INSTAGRAM_URL = "https://instagram.com/TU_CUENTA";
+
+    const SHARE_TEXT =
+      "Ellos no saben volver solos. 🐾 SIM P4t4s ayuda a que cada mascota tenga una forma de volver a casa. Pedí tu chapita sin cargo: " + FORM_URL;
+
+    const formBtn = document.getElementById("formBtn");
+    const whatsappBtn = document.getElementById("whatsappBtn");
+    const shareBtn = document.getElementById("shareBtn");
+
+    formBtn.href = FORM_URL;
+
+    whatsappBtn.addEventListener("click", () => {
+      const url = "https://wa.me/?text=" + encodeURIComponent(SHARE_TEXT);
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    shareBtn.addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "SIM P4t4s",
+            text: SHARE_TEXT,
+            url: FORM_URL
+          });
+        } catch (error) {
+          console.log("El usuario canceló el compartir.");
+        }
+      } else {
+        const url = "https://wa.me/?text=" + encodeURIComponent(SHARE_TEXT);
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    });
+  </script>
+</body>
+</html>
