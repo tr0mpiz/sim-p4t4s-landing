@@ -168,17 +168,12 @@
       padding: 15px 22px;
       font-size: 1rem;
       font-weight: 900;
-      transition: transform .18s ease, box-shadow .18s ease, background .18s ease, opacity .18s ease;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      text-align: center;
     }
 
     .btn:hover {
       transform: translateY(-2px);
-    }
-
-    .btn:disabled {
-      cursor: wait;
-      opacity: 0.72;
-      transform: none;
     }
 
     .btn-primary {
@@ -305,7 +300,7 @@
       gap: 18px;
     }
 
-    .step, .benefit, .form-box, .share-box {
+    .step, .benefit, .form-box, .share-box, .video-box {
       background: rgba(255,255,255,0.86);
       border: 1px solid rgba(0, 168, 168, 0.14);
       border-radius: var(--radius);
@@ -349,9 +344,92 @@
       margin-bottom: 8px;
     }
 
+    .video-box {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 22px;
+      align-items: center;
+      background:
+        linear-gradient(140deg, rgba(7, 52, 58, 0.98), rgba(0, 111, 115, 0.94));
+      color: white;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .video-box::after {
+      content: "▶";
+      position: absolute;
+      right: 34px;
+      top: 24px;
+      font-size: 8rem;
+      color: rgba(255,255,255,0.07);
+      line-height: 1;
+    }
+
+    .video-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    .video-copy h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .video-copy p {
+      color: rgba(255,255,255,0.84);
+      line-height: 1.6;
+      font-size: 1.08rem;
+      margin: 16px 0 24px;
+    }
+
+    .video-card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 28px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .video-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 16px;
+      background: var(--accent);
+      color: var(--dark);
+      font-size: 2.4rem;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+    }
+
+    .video-card strong {
+      display: block;
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .video-card span {
+      display: block;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .video-card .btn {
+      background: white;
+      color: var(--primary-dark);
+      width: 100%;
+    }
+
     .form-section {
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
+      grid-template-columns: 1.1fr 0.9fr;
       gap: 20px;
       align-items: stretch;
     }
@@ -359,12 +437,11 @@
     .form-box {
       background:
         linear-gradient(180deg, rgba(255,255,255,0.95), rgba(223,248,245,0.82));
-      text-align: left;
+      text-align: center;
     }
 
     .form-header {
-      text-align: center;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .form-header .mini-tag {
@@ -389,63 +466,35 @@
 
     .form-header p {
       margin: 12px auto 0;
-      max-width: 720px;
+      max-width: 760px;
       color: var(--muted);
       line-height: 1.55;
       font-size: 1.05rem;
     }
 
-    .registro-form {
-      width: 100%;
-      margin-top: 10px;
-      text-align: left;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    .registro-form label {
+    .form-actions {
       display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-weight: 850;
-      color: var(--dark);
-      font-size: 0.95rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 18px 0 20px;
     }
 
-    .registro-form input,
-    .registro-form select,
-    .registro-form textarea {
+    .form-frame-wrap {
       width: 100%;
-      border: 1px solid rgba(0, 168, 168, 0.28);
       background: white;
-      border-radius: 16px;
-      padding: 14px 15px;
-      font: inherit;
-      color: var(--text);
-      outline: none;
-      transition: border-color .18s ease, box-shadow .18s ease;
+      border: 1px solid rgba(0, 168, 168, 0.18);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 14px 28px rgba(0, 84, 88, 0.08);
     }
 
-    .registro-form input:focus,
-    .registro-form select:focus,
-    .registro-form textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(0, 168, 168, 0.12);
-    }
-
-    .registro-form textarea {
-      resize: vertical;
-      margin-top: 14px;
-      min-height: 110px;
-    }
-
-    .registro-form button {
-      margin-top: 18px;
+    .form-frame {
+      display: block;
       width: 100%;
+      height: 980px;
+      border: 0;
+      background: white;
     }
 
     .form-note {
@@ -454,29 +503,6 @@
       font-size: 0.93rem;
       line-height: 1.45;
       text-align: center;
-    }
-
-    .form-message {
-      margin: 14px 0 0;
-      padding: 13px 15px;
-      border-radius: 16px;
-      font-weight: 800;
-      display: none;
-      line-height: 1.45;
-    }
-
-    .form-message.ok {
-      display: block;
-      background: #dff8e8;
-      color: #106232;
-      border: 1px solid rgba(16, 98, 50, 0.18);
-    }
-
-    .form-message.error {
-      display: block;
-      background: #ffe5e5;
-      color: #8a1f1f;
-      border: 1px solid rgba(138, 31, 31, 0.18);
     }
 
     .share-box {
@@ -558,7 +584,8 @@
 
     @media (max-width: 900px) {
       .hero,
-      .form-section {
+      .form-section,
+      .video-box {
         grid-template-columns: 1fr;
       }
 
@@ -569,6 +596,10 @@
       .steps,
       .benefits {
         grid-template-columns: 1fr 1fr;
+      }
+
+      .form-frame {
+        height: 1050px;
       }
     }
 
@@ -594,13 +625,13 @@
         padding: 26px;
       }
 
-      .cta-row .btn {
+      .cta-row .btn,
+      .form-actions .btn {
         width: 100%;
       }
 
       .steps,
-      .benefits,
-      .form-grid {
+      .benefits {
         grid-template-columns: 1fr;
       }
 
@@ -623,8 +654,13 @@
       }
 
       .form-box,
-      .share-box {
+      .share-box,
+      .video-box {
         padding: 22px;
+      }
+
+      .form-frame {
+        height: 1120px;
       }
 
       .share-box .btn {
@@ -670,8 +706,12 @@
         </p>
 
         <div class="cta-row">
-          <a class="btn btn-primary" id="mainCta" href="#registro">
+          <a class="btn btn-primary" href="#registro">
             Pedir mi chapita sin cargo
+          </a>
+
+          <a class="btn btn-secondary" href="#video">
+            Ver cómo funciona
           </a>
 
           <button class="btn btn-secondary" id="shareBtn" type="button">
@@ -705,7 +745,7 @@
         <article class="step">
           <div class="number">1</div>
           <h3>Registrás a tu mascota</h3>
-          <p>Completás un formulario con los datos necesarios para poder identificarla.</p>
+          <p>Completás el formulario con los datos necesarios para sumarte a la campaña.</p>
         </article>
 
         <article class="step">
@@ -755,6 +795,35 @@
       </div>
     </section>
 
+    <section class="page section" id="video">
+      <div class="video-box">
+        <div class="video-copy">
+          <h2>Mirá cómo funciona</h2>
+
+          <p>
+            En este video se muestra la idea de SIM P4t4s y por qué una chapita puede ser clave
+            para que una mascota perdida tenga más chances de volver a casa.
+          </p>
+
+          <a class="btn btn-primary" id="videoBtn" href="#" target="_blank" rel="noopener">
+            Ver video en Instagram
+          </a>
+        </div>
+
+        <div class="video-card">
+          <div class="video-icon">▶</div>
+          <strong>Video explicativo</strong>
+          <span>
+            Ideal para compartir por historias, grupos de vecinos y WhatsApp.
+          </span>
+
+          <a class="btn" id="videoBtn2" href="#" target="_blank" rel="noopener">
+            Abrir reel
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="page section form-section" id="registro">
       <div class="form-box">
         <div class="form-header">
@@ -763,64 +832,35 @@
           <h2>Pedí tu chapita sin cargo</h2>
 
           <p>
-            Completá los datos de contacto y de tu mascota.
-            La solicitud queda registrada para que podamos organizar la entrega de chapitas.
+            Completá el formulario oficial de la campaña.
+            Tus datos quedan registrados para poder gestionar la solicitud de la chapita.
           </p>
         </div>
 
-        <form id="registroForm" class="registro-form">
-          <div class="form-grid">
-            <label>
-              Tu nombre y apellido *
-              <input type="text" name="nombre" placeholder="Ej: Gonzalo Iglesias" autocomplete="name" required>
-            </label>
+        <div class="form-actions">
+          <a class="btn btn-primary" id="formOpenBtn" href="#" target="_blank" rel="noopener">
+            Abrir formulario en otra pestaña
+          </a>
 
-            <label>
-              WhatsApp *
-              <input type="tel" name="whatsapp" placeholder="Ej: 11 1234-5678" autocomplete="tel" required>
-            </label>
-
-            <label>
-              Email
-              <input type="email" name="email" placeholder="Ej: nombre@email.com" autocomplete="email">
-            </label>
-
-            <label>
-              Barrio / zona *
-              <input type="text" name="barrio" placeholder="Ej: San Isidro, Beccar, Martínez" required>
-            </label>
-
-            <label>
-              Nombre de la mascota *
-              <input type="text" name="mascota" placeholder="Ej: Roma" required>
-            </label>
-
-            <label>
-              Tipo de mascota *
-              <select name="tipo" required>
-                <option value="">Seleccionar</option>
-                <option value="Perro">Perro</option>
-                <option value="Gato">Gato</option>
-                <option value="Otro">Otro</option>
-              </select>
-            </label>
-          </div>
-
-          <label>
-            Observaciones
-            <textarea name="observaciones" rows="4" placeholder="Ej: color, tamaño, si necesita medicación, o cualquier dato útil."></textarea>
-          </label>
-
-          <button class="btn btn-primary" id="submitBtn" type="submit">
-            Enviar solicitud de chapita
+          <button class="btn btn-secondary" id="copyFormBtn" type="button">
+            Copiar link del formulario
           </button>
+        </div>
 
-          <p class="form-note">
-            Los datos se usan únicamente para gestionar la solicitud de la chapita y facilitar el contacto en caso de extravío.
-          </p>
+        <div class="form-frame-wrap">
+          <iframe
+            id="googleFormFrame"
+            class="form-frame"
+            src=""
+            loading="lazy"
+            title="Formulario SIM P4t4s">
+            Cargando formulario…
+          </iframe>
+        </div>
 
-          <p id="formMessage" class="form-message"></p>
-        </form>
+        <p class="form-note" id="formNote">
+          Si el formulario no carga dentro de la página, usá el botón “Abrir formulario en otra pestaña”.
+        </p>
       </div>
 
       <div class="share-box">
@@ -836,7 +876,7 @@
         </button>
 
         <div class="mini-note">
-          Tip: el QR del flyer puede apuntar directo a esta landing.
+          Tip: el QR del flyer puede apuntar directo a esta landing para explicar la campaña antes del formulario.
         </div>
       </div>
     </section>
@@ -846,103 +886,62 @@
     SIM P4t4s · Una pequeña acción puede ser el reencuentro de mañana. 🐾
   </footer>
 
-  <a class="sticky-mobile" id="mobileSticky" href="#registro">
+  <a class="sticky-mobile" href="#registro">
     Pedir mi chapita sin cargo
   </a>
 
   <script>
     /*
-      IMPORTANTE:
-      1) Publicá tu Google Apps Script como Web App.
-      2) Pegá acá la URL que termina en /exec.
-      3) El Google Sheet debe tener estos encabezados:
-         Fecha | Nombre | WhatsApp | Email | Barrio | Mascota | Tipo | Observaciones | Origen
+      CONFIGURACIÓN PRINCIPAL
+      FORM_URL: Google Forms oficial de SIM P4t4s.
+      LANDING_URL: URL pública de GitHub Pages.
+      VIDEO_URL: Reel de Instagram explicativo.
     */
 
-    const SCRIPT_URL = "PEGAR_ACA_LA_URL_DEL_APPS_SCRIPT";
+    const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdxd3R5hYQDNZiLvcGqEgKC1Q5vRbjtYF3_2-BloHAcilD1Fw/viewform";
+    const FORM_EMBED_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdxd3R5hYQDNZiLvcGqEgKC1Q5vRbjtYF3_2-BloHAcilD1Fw/viewform?embedded=true";
+
     const LANDING_URL = "https://tr0mpiz.github.io/sim-p4t4s-landing/";
+    const VIDEO_URL = "https://www.instagram.com/reel/DYAAUNZNzMU/";
 
     const SHARE_TEXT =
       "Ellos no saben volver solos. 🐾 SIM P4t4s ayuda a que cada mascota tenga una forma de volver a casa. Pedí tu chapita sin cargo: " + LANDING_URL;
 
     const whatsappBtn = document.getElementById("whatsappBtn");
     const shareBtn = document.getElementById("shareBtn");
-    const registroForm = document.getElementById("registroForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const formMessage = document.getElementById("formMessage");
+    const formOpenBtn = document.getElementById("formOpenBtn");
+    const copyFormBtn = document.getElementById("copyFormBtn");
+    const googleFormFrame = document.getElementById("googleFormFrame");
+    const formNote = document.getElementById("formNote");
+    const videoBtn = document.getElementById("videoBtn");
+    const videoBtn2 = document.getElementById("videoBtn2");
 
-    function showMessage(type, text) {
-      formMessage.className = "form-message " + type;
-      formMessage.textContent = text;
+    if (googleFormFrame) {
+      googleFormFrame.src = FORM_EMBED_URL;
     }
 
-    function normalizeFormData(form) {
-      const data = new FormData(form);
-
-      return {
-        nombre: data.get("nombre"),
-        whatsapp: data.get("whatsapp"),
-        email: data.get("email"),
-        barrio: data.get("barrio"),
-        mascota: data.get("mascota"),
-        tipo: data.get("tipo"),
-        observaciones: data.get("observaciones"),
-        origen: "landing-github-pages"
-      };
+    if (formOpenBtn) {
+      formOpenBtn.href = FORM_URL;
     }
 
-    registroForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
+    if (videoBtn) {
+      videoBtn.href = VIDEO_URL;
+    }
 
-      if (!SCRIPT_URL || SCRIPT_URL === "PEGAR_ACA_LA_URL_DEL_APPS_SCRIPT") {
-        showMessage(
-          "error",
-          "Falta configurar la URL del formulario. Pegá la URL del Apps Script en SCRIPT_URL."
-        );
-        return;
-      }
+    if (videoBtn2) {
+      videoBtn2.href = VIDEO_URL;
+    }
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Enviando solicitud...";
-      showMessage("ok", "Estamos guardando tu solicitud...");
-
-      try {
-        const payload = normalizeFormData(registroForm);
-
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: {
-            "Content-Type": "text/plain;charset=utf-8"
-          },
-          body: JSON.stringify(payload)
-        });
-
-        /*
-          Usamos no-cors para evitar bloqueos entre GitHub Pages y Apps Script.
-          En este modo el navegador no puede leer la respuesta real,
-          pero si no falla la conexión mostramos el mensaje de éxito.
-        */
-
-        showMessage(
-          "ok",
-          "¡Gracias por sumarte! 🐾 Tu solicitud fue registrada. Compartí la campaña para ayudar a más mascotas."
-        );
-
-        registroForm.reset();
-
-      } catch (error) {
-        console.error(error);
-
-        showMessage(
-          "error",
-          "No pudimos enviar la solicitud. Probá nuevamente en unos minutos."
-        );
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Enviar solicitud de chapita";
-      }
-    });
+    if (copyFormBtn) {
+      copyFormBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(FORM_URL);
+          formNote.textContent = "Link del formulario copiado. Ya podés pegarlo donde quieras. 🐾";
+        } catch (error) {
+          formNote.textContent = "No se pudo copiar automáticamente. Abrí el formulario y copiá el link desde el navegador.";
+        }
+      });
+    }
 
     if (whatsappBtn) {
       whatsappBtn.addEventListener("click", () => {
